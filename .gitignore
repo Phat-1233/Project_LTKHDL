@@ -53,3 +53,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Data (download instructions in README)
+data/raw/*.csv
+data/processed/
