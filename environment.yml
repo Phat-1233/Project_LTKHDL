@@ -1,0 +1,12 @@
+name: min_ds-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - scikit-learn>=1.2
+  - jupyter
+  - ipykernel
