@@ -19,7 +19,7 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 | Data preprocessing                                                              | `src/preprocess.py`, `src/data_utils.py`  | Nguyễn Thành Phát |
 | Q1 – Discharge destination and 30-day readmission                               | `notebooks/02_q1_discharge.ipynb`           | Lương Gia Bảo     |
 | Q2 – Predicting 30-day readmission with a limited number of calls (ML question) | `notebooks/03_q2_readmission_model.ipynb`   | Lương Gia Bảo     |
-| Q3 –                                                                            | `notebooks/04_q3_<name>.ipynb`              | Nguyễn Thành Phát |
+| Q3 – Why do young adults (20–39) have a high 30-day readmission rate?           | `notebooks/04_q3_young_patients.ipynb`      | Nguyễn Thành Phát |
 | Q4 – Is there a readmission "spiral"?                                           | `notebooks/05_q4_spiral.ipynb`              | Nguyễn Thành Phát |
 
 ## 3. Dataset
@@ -79,7 +79,7 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_q1_discharge.ipynb
 │   ├── 03_q2_readmission_model.ipynb
-│   ├── 04_q3_<name>.ipynb
+│   ├── 04_q3_young_patients.ipynb
 │   └── 05_q4_spiral.ipynb
 ├── src/
 │   ├── data_utils.py         # loading, summary tables, ICD-9 grouping
@@ -120,7 +120,7 @@ Open each notebook from the `notebooks/` folder and run all cells:
 1. `01_collection_exploration.ipynb`
 2. `02_q1_discharge.ipynb`
 3. `03_q2_readmission_model.ipynb`
-4. `04_q3_<name>.ipynb`
+4. `04_q3_young_patients.ipynb`
 5. `05_q4_spiral.ipynb`
 
 All random steps use `RANDOM_STATE = 42`, so the results are reproducible.
