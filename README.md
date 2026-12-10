@@ -48,7 +48,7 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | Q1  | Does where patients go after discharge (home, home health, nursing facility, rehab, another hospital) change their risk of coming back within 30 days, even for patients who are equally sick? | Analysis         |
 | Q2  | If the hospital can only call 10% of the patients at discharge, how many 30-day readmissions can a model catch (recall@top10%), and which factors drive the risk?                              | Machine learning |
-| Q3  | `<Q3 question>`                                                                                                                                                                              | `<type>`       |
+| Q3  | Why do young adults (20–39) have a higher 30-day readmission rate than middle-aged patients (40–59), and is it explained by their reason for admission?                                        | Analysis         |
 | Q4  | Is there a readmission "spiral": does each new encounter of the same patient carry a higher 30-day readmission risk than the previous one, beyond the fact that frequent patients are sicker?  | Analysis         |
 
 ## 5. Key findings
@@ -64,9 +64,9 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 
 **Q2 – Who to call.** Calling the 10% of patients with the highest risk predicted by a gradient-boosting model reaches **26.3% of the 30-day readmissions** (95% CI 24.6–28.0%), 2.6 times more than random calls (10.3%). A simple rule (most hospital stays in the previous year) already reaches 21.7%. The model adds most for first-time patients (26.0% vs 18.1%). The discharge destination and the number of stays in the previous year drive the ranking; diabetes-specific measures add almost nothing. About three in four readmissions are still missed, because in the recorded data they look like patients who are not readmitted.
 
-**Q3 – `<Q3 title>`.** `<Q3 key findings>`
+**Q3 – Young adults.** The readmission rate by age is U-shaped: patients aged 20–29 have the highest rate of any age band (14.3%), and the 20–39 group is above the 40–59 group (12.2% vs 10.1%, +2.1 points, 95% CI 0.6–3.7). Young adults are admitted for diabetes much more often (29.2% vs 10.8% of encounters), mostly for diabetic ketoacidosis (DKA). This mix explains about half of the gap: with the diagnosis mix of the 40–59 group, the 20–39 rate would be 11.1%. The clearest difference is for DKA admissions (17.3% vs 10.4%, +6.9 points, 95% CI 1.1–12.8), and it is still there at the first encounter (8.0% vs 4.4%). The overall gap disappears when only first encounters are counted (−0.1 points): it comes from a small group of young patients who come back many times.
 
-**Q4 – Readmission spiral.** The raw 30-day readmission rate rises with the encounter number: 9.0% at the first encounter, 14.2% at the second, 17.4% at the third and 27.1% from the fifth on. `<Conclusion after separating the spiral from the selection effect>`
+**Q4 – Readmission spiral.** The raw 30-day readmission rate rises with the encounter number: 9.0% at the first encounter, 14.2% at the second, 17.4% at the third and 27.1% from the fifth on. Most of this rise is not a spiral. The last encounter of a patient is rarely followed by a readmission (5.0% vs 26.7% for other encounters), and patients with many encounters are sicker from the start. Following the same 2,890 patients with at least four encounters over their first three, the rate goes 25.6% → 28.8% → 28.3%: a small step after the first encounter (+3.2 points, 95% CI 1.0–5.3) and no further increase (−0.6 points, 95% CI −2.8 to 1.7). The result is the same without patients who have more than ten encounters.
 
 ## 6. Repository structure
 
