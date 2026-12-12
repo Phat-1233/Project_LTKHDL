@@ -53,14 +53,12 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 
 ## 5. Key findings
 
-> ✍️ *Draft – rewrite in your own words before submitting.*
-
 **Data**
 
 - About 11% of encounters are readmitted within 30 days, so the target is imbalanced and accuracy is not a useful metric.
 - Previous hospital use is the strongest single signal: the 30-day readmission rate rises from about 9% with no inpatient stay in the previous year to over 35% with five or more.
 
-**Q1 – Discharge destination.** Every destination has a higher 30-day readmission rate than going home (9.3%): home health 12.7%, nursing facility 14.7%, another hospital 17.4%, rehab 27.7%. Patients sent to facilities are sicker and older, but this explains only part of the gap. After adjusting for severity, prior use, age and primary diagnosis, the odds ratios against Home are 1.23 (home health), 1.50 (nursing facility), 1.97 (another hospital) and **3.82 (rehab, 95% CI 3.40–4.27)**. The result holds with first encounters only and with other definitions of severity.
+**Q1 – Discharge destination.** Every destination has a higher 30-day readmission rate than going home (9.3%): home health 12.7%, nursing facility 14.7%, another hospital 17.4%, rehab 27.7%. Patients sent to facilities are sicker and older, but this explains only part of the gap. After adjusting for severity, prior use, age and primary diagnosis, the odds ratios against Home are 1.23 (home health), 1.50 (nursing facility), 1.95 (another hospital) and **3.84 (rehab, 95% CI 3.44–4.29)**. The result holds with first encounters only and with other definitions of severity.
 
 **Q2 – Who to call.** Calling the 10% of patients with the highest risk predicted by a gradient-boosting model reaches **26.3% of the 30-day readmissions** (95% CI 24.6–28.0%), 2.6 times more than random calls (10.3%). A simple rule (most hospital stays in the previous year) already reaches 21.7%. The model adds most for first-time patients (26.0% vs 18.1%). The discharge destination and the number of stays in the previous year drive the ranking; diabetes-specific measures add almost nothing. About three in four readmissions are still missed, because in the recorded data they look like patients who are not readmitted.
 
@@ -84,6 +82,7 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 ├── src/
 │   ├── data_utils.py         # loading, summary tables, ICD-9 grouping
 │   └── preprocess.py         # shared cleaning steps -> data/processed/diabetic_clean.csv
+├── slides.pdf                # presentation slides
 ├── environment.yml
 ├── LLM_USAGE.md
 └── README.md
@@ -123,8 +122,34 @@ Open each notebook from the `notebooks/` folder and run all cells:
 4. `04_q3_young_patients.ipynb`
 5. `05_q4_spiral.ipynb`
 
-All random steps use `RANDOM_STATE = 42`, so the results are reproducible.
+All random steps use a fixed seed (42 in Q1–Q2, 0 for the bootstraps in Q3–Q4), so the results are reproducible with the same package versions.
 
 ## 8. Use of LLMs
 
 LLM assistance is logged in `LLM_USAGE.md`.
+
+## 9. Limitations and future work
+
+**Limitations**
+
+- **Observational data:** every result is an association, not a cause.
+- **Scope:** US hospitals in 1999–2008 only; readmissions to hospitals outside the 130 are not recorded.
+- **No dates:** `encounter_id` is used as the time order (checked indirectly in Q2 and Q4).
+- **Coarse measures:** `number_diagnoses` is capped at 9, and the type of diabetes is not recorded (Q3).
+- **Methods:** the within-patient comparison of Q4 uses only the 2,890 patients with at least four encounters; the Q2 model still misses about three in four readmissions.
+
+**Future work**
+
+- Data with real dates, to measure the time between encounters directly.
+- The type of diabetes and social or follow-up information (medication access, outpatient visits), to explain the young-adult DKA readmissions (Q3) and the readmissions the model misses (Q2).
+- A method closer to a causal comparison (e.g. matching patients sent home with patients sent to rehab) for Q1, and a check on more recent data.
+
+## 10. Individual reflection
+
+### Lương Gia Bảo
+
+<!-- Difficulties you faced and how you overcame them, what you learned, and how you used LLM tools. -->
+
+### Nguyễn Thành Phát
+
+<!-- Difficulties you faced and how you overcame them, what you learned, and how you used LLM tools. -->
