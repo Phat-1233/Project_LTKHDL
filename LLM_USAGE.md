@@ -6,13 +6,12 @@ Each significant use of an LLM tool, as required by the project rules (section 6
 
 Tool: Claude (Anthropic), chat.
 
-| What I asked                                                                                                                                            | How I used or changed the answer                                                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Explain the project requirements, the dataset and the exploration notebook (hidden missing values, IQR, chi-square, p-value, Cramér's V, confounders). | Used as a tutor to understand the data before starting my part.                                                                                                                                                                                                    |
-| Write `src/preprocess.py` following the cleaning plan in notebook 01.                                                                                 | Claude drafted the functions. I ran them, checked the row count after each step (101,766 → 99,340) and the missing values left.                                                                                                                                   |
-| Propose a design for Q4 (readmission spiral) and Q3 (young adults).                                                                                     | Claude suggested the within-patient comparison, the cluster bootstrap by patient, direct standardisation and the robustness checks. I chose the Q3 question from its suggestions after the first Q3 idea (medication change) was dropped.                          |
-| Code and English text for `04_q3_young_patients.ipynb` and `05_q4_spiral.ipynb`.                                                                    | Claude drafted the code and the markdown section by section. I ran every cell, checked the outputs, asked it to explain each step until I could explain it myself, and asked for fixes when something was wrong (confusing table labels, a legend covering a bar). |
-| Git help: branches, fixing commits, merging the branches into `main`.                                                                                 | Followed the commands; Claude did the final merge and the README update for Q3 and Q4.                                                                                                                                                                             |
+| What I asked | How I used or changed the answer |
+| --- | --- |
+| Explanations of the requirements, the data and the statistics used (chi-square, Cramér's V, confounders, bootstrap). | Used as a tutor before and during my part. |
+| Code for `src/preprocess.py`, Q3 and Q4, and the English text of the two notebooks. | Claude drafted it. I ran every step, checked the row counts and results, and asked for explanations until I could explain each part myself. |
+| Ideas for the analysis design of Q3 and Q4. | I chose the Q3 question and the checks to keep from its suggestions. |
+| Git commands (branches, merges) and the README text for Q3 and Q4. | Followed the commands to manage my branches; Claude did the final merge into `main` and drafted the README findings for Q3 and Q4. |
 
 ## Lương Gia Bảo – exploration, Q1, Q2
 
