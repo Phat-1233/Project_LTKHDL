@@ -19,7 +19,7 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 | Data preprocessing                                                              | `src/preprocess.py`, `src/data_utils.py`  | Nguyễn Thành Phát |
 | Q1 – Discharge destination and 30-day readmission                               | `notebooks/02_q1_discharge.ipynb`           | Lương Gia Bảo     |
 | Q2 – Predicting 30-day readmission with a limited number of calls (ML question) | `notebooks/03_q2_readmission_model.ipynb`   | Lương Gia Bảo     |
-| Q3 – Why do young adults (20–39) have a high 30-day readmission rate?           | `notebooks/04_q3_young_patients.ipynb`      | Nguyễn Thành Phát |
+| Q3 – Why do young adults (20–39) have a high 30-day readmission rate?          | `notebooks/04_q3_young_patients.ipynb`      | Nguyễn Thành Phát |
 | Q4 – Is there a readmission "spiral"?                                           | `notebooks/05_q4_spiral.ipynb`              | Nguyễn Thành Phát |
 
 ## 3. Dataset
@@ -48,7 +48,7 @@ We study 30-day hospital readmission of diabetic patients, using about 100,000 h
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | Q1  | Does where patients go after discharge (home, home health, nursing facility, rehab, another hospital) change their risk of coming back within 30 days, even for patients who are equally sick? | Analysis         |
 | Q2  | If the hospital can only call 10% of the patients at discharge, how many 30-day readmissions can a model catch (recall@top10%), and which factors drive the risk?                              | Machine learning |
-| Q3  | Why do young adults (20–39) have a higher 30-day readmission rate than middle-aged patients (40–59), and is it explained by their reason for admission?                                        | Analysis         |
+| Q3  | Why do young adults (20–39) have a higher 30-day readmission rate than middle-aged patients (40–59), and is it explained by their reason for admission?                                      | Analysis         |
 | Q4  | Is there a readmission "spiral": does each new encounter of the same patient carry a higher 30-day readmission risk than the previous one, beyond the fact that frequent patients are sicker?  | Analysis         |
 
 ## 5. Key findings
@@ -143,13 +143,5 @@ LLM assistance is logged in `LLM_USAGE.md`.
 - Data with real dates, to measure the time between encounters directly.
 - The type of diabetes and social or follow-up information (medication access, outpatient visits), to explain the young-adult DKA readmissions (Q3) and the readmissions the model misses (Q2).
 - A method closer to a causal comparison (e.g. matching patients sent home with patients sent to rehab) for Q1, and a check on more recent data.
-
-## 10. Individual reflection
-
-### Lương Gia Bảo
-
-<!-- Difficulties you faced and how you overcame them, what you learned, and how you used LLM tools. -->
-
-### Nguyễn Thành Phát
 
 <!-- Difficulties you faced and how you overcame them, what you learned, and how you used LLM tools. -->
